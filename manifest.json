@@ -1,0 +1,9 @@
+{
+  "name": "Sri Sri Sri Nookambika Ammavari Alayam",
+  "short_name": "Nookambika Alayam",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F4EBE1",
+  "theme_color": "#A04000",
+  "icons": []
+}
