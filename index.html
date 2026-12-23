@@ -4,7 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sri Sri Sri Nookambika Ammavari Alayam | Member Portal</title>
+  <meta name="description" content="Official portal for Sri Sri Sri Nookambika Ammavari Alayam, Palla Vari Veedhi, Old Gajuwaka. Support Nava Nirmana construction, Seva & Annadanam." />
+  <meta name="theme-color" content="#8B2E1E" />
   <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/favicon.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
@@ -25,7 +28,9 @@
   <div class="announcement-strip">
     <div class="container strip-flex">
       <span class="badge-live" data-i18n="liveBadge">NEW CONSTRUCTION LIVE</span>
-      <marquee id="liveNoticeText">Om Sri Nookambika Ammavari Namaha! New Temple Construction (Nava Nirmana) is underway at Palla Vari Veedhi, Old Gajuwaka. Support with Brick, Cement & Pillar sponsorships.</marquee>
+      <div class="marquee-wrap" aria-label="Live temple announcement">
+        <span id="liveNoticeText" class="marquee-text">Om Sri Nookambika Ammavari Namaha! New Temple Construction (Nava Nirmana) is underway at Palla Vari Veedhi, Old Gajuwaka. Support with Brick, Cement & Pillar sponsorships.</span>
+      </div>
     </div>
   </div>
 
@@ -33,14 +38,14 @@
   <header class="navbar">
     <div class="container nav-inner">
       <div class="brand-emblem">
-        <div class="emblem-box">🕉️</div>
+        <div class="emblem-box" aria-hidden="true">🕉️</div>
         <div>
           <strong>Nookambika Alayam</strong>
           <small>నవ నిర్మాణ • Old Gajuwaka</small>
         </div>
       </div>
 
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Primary navigation">
         <a href="#home" data-i18n="navHome">Home</a>
         <a href="#construction" data-i18n="navConstruction">New Construction</a>
         <a href="#seva" data-i18n="navSeva">Seva & Timings</a>
@@ -54,24 +59,25 @@
           <option value="hi">हिन्दी</option>
         </select>
 
-        <button class="btn-outline-nav" onclick="openClientReviewModal()" data-i18n="clientReviewBtn">
+        <!-- Remove or hide this button after final client handover -->
+        <button type="button" class="btn-outline-nav" onclick="openClientReviewModal()" data-i18n="clientReviewBtn">
           Client Review & Suggestions
         </button>
 
         <!-- Shown ONLY to approved members after sign-in -->
-        <button class="btn-committee hidden-auth" id="memberDashboardBtn" onclick="openMemberPage('dashboard')" data-i18n="accountingBtn">
+        <button type="button" class="btn-committee hidden-auth" id="memberDashboardBtn" onclick="openMemberPage('dashboard')" data-i18n="accountingBtn">
           Accounting & Ledger
         </button>
-        <button class="btn-outline-nav hidden-auth" id="memberKeyPagesBtn" onclick="openMemberPage('keypages')" data-i18n="keyPagesBtn">
+        <button type="button" class="btn-outline-nav hidden-auth" id="memberKeyPagesBtn" onclick="openMemberPage('keypages')" data-i18n="keyPagesBtn">
           Key Member Pages
         </button>
 
         <!-- Auth Controls -->
-        <button class="btn-committee" id="authOpenBtn" onclick="openAuthModal('signin')" data-i18n="authBtn">
+        <button type="button" class="btn-committee" id="authOpenBtn" onclick="openAuthModal('signin')" data-i18n="authBtn">
           Sign In / Create Account
         </button>
         <span class="member-badge hidden-auth" id="memberEmailBadge"></span>
-        <button class="btn-signout hidden-auth" id="signOutBtn" onclick="signOutMember()" data-i18n="signOutBtn">
+        <button type="button" class="btn-signout hidden-auth" id="signOutBtn" onclick="signOutMember()" data-i18n="signOutBtn">
           Sign Out
         </button>
       </nav>
@@ -88,6 +94,7 @@
         <div class="hero-actions">
           <a href="#construction" class="btn-primary" data-i18n="ctaSponsor">Sponsor New Construction</a>
           <a href="#seva" class="btn-secondary" data-i18n="ctaDarshan">Book Special Darshan</a>
+          <!-- Remove this button before final handover -->
           <button type="button" class="btn-secondary" onclick="openClientReviewModal()" data-i18n="ctaClientPreview">Share With Client (80% Ready)</button>
         </div>
       </div>
@@ -124,25 +131,25 @@
           <h4 data-i18n="brickTitle">Sacred Brick Seva</h4>
           <p data-i18n="brickDesc">100 Bricks for Sanctum Wall</p>
           <span class="price-tag">₹1,116</span>
-          <button onclick="selectContribution('New Temple Construction', 'Sacred Brick Seva (100 Bricks)', 1116)" data-i18n="sponsorBricksBtn">Sponsor Bricks</button>
+          <button type="button" onclick="selectContribution('New Temple Construction', 'Sacred Brick Seva (100 Bricks)', 1116)" data-i18n="sponsorBricksBtn">Sponsor Bricks</button>
         </div>
         <div class="sponsor-item">
           <h4 data-i18n="cementTitle">Cement Bag Seva</h4>
           <p data-i18n="cementDesc">5 Bags Construction Grade</p>
           <span class="price-tag">₹2,116</span>
-          <button onclick="selectContribution('New Temple Construction', 'Cement Bag Seva (5 Bags)', 2116)" data-i18n="sponsorCementBtn">Sponsor Cement</button>
+          <button type="button" onclick="selectContribution('New Temple Construction', 'Cement Bag Seva (5 Bags)', 2116)" data-i18n="sponsorCementBtn">Sponsor Cement</button>
         </div>
         <div class="sponsor-item">
           <h4 data-i18n="pillarTitle">Granite Pillar Seva</h4>
           <p data-i18n="pillarDesc">Donor Name Engraved on Plaque</p>
           <span class="price-tag">₹11,116</span>
-          <button onclick="selectContribution('New Temple Construction', 'Granite Pillar Seva', 11116)" data-i18n="sponsorPillarBtn">Sponsor Pillar</button>
+          <button type="button" onclick="selectContribution('New Temple Construction', 'Granite Pillar Seva', 11116)" data-i18n="sponsorPillarBtn">Sponsor Pillar</button>
         </div>
         <div class="sponsor-item">
           <h4 data-i18n="customTitle">Custom Nirmana Nidhi</h4>
           <p data-i18n="customDesc">Any Amount for Alayam Construction</p>
           <span class="price-tag">₹501+</span>
-          <button onclick="selectContribution('New Temple Construction', 'Custom Construction Contribution', 501)" data-i18n="donateCustomBtn">Donate Custom</button>
+          <button type="button" onclick="selectContribution('New Temple Construction', 'Custom Construction Contribution', 501)" data-i18n="donateCustomBtn">Donate Custom</button>
         </div>
       </div>
     </div>
@@ -155,439 +162,8 @@
       <div class="stone-card">
         <div class="card-top">
           <h3 data-i18n="timingsHeading">Darshan Timings • దర్శన సమయాలు</h3>
-          <span class="card-icon">🕒</span>
+          <span class="card-icon" aria-hidden="true">🕒</span>
         </div>
         <p class="timing-text"><strong data-i18n="morningLabel">Morning:</strong> 5:30 AM – 12:30 PM</p>
         <p class="timing-text"><strong data-i18n="eveningLabel">Evening:</strong> 4:30 PM – 9:00 PM</p>
-        <p class="muted-note" data-i18n="timingsNote">Special Poojas on Tuesdays, Fridays & Amavasya. Temporary Balalayam active during construction.</p>
-      </div>
-
-      <div class="stone-card">
-        <div class="card-top">
-          <h3 data-i18n="sevaHeading">Special Darshan & Seva Booking</h3>
-          <span class="card-icon">🙏</span>
-        </div>
-        <div class="form-row-2">
-          <div>
-            <label data-i18n="selectSevaLabel">Select Seva</label>
-            <select id="sevaSelect">
-              <option value="Special Archana & Kumkum Pooja|150">Kumkum Pooja — ₹150</option>
-              <option value="Abhishekam Seva|500">Abhishekam — ₹500</option>
-              <option value="Vahana Pooja|300">Vahana Pooja — ₹300</option>
-              <option value="Chandi Homam Sankalpam|1116">Chandi Homam — ₹1,116</option>
-            </select>
-          </div>
-          <div>
-            <label data-i18n="sevaDateLabel">Seva Date</label>
-            <input type="date" id="sevaDate" />
-          </div>
-        </div>
-        <button class="btn-terracotta full-w" onclick="bookSelectedSeva()" data-i18n="proceedSevaBtn">Proceed to PhonePe Seva</button>
-      </div>
-
-      <div id="annadanam" class="stone-card">
-        <div class="card-top">
-          <h3 data-i18n="annadanamHeading">Annadanam & Prasad Seva</h3>
-          <span class="card-icon">🍚</span>
-        </div>
-        <p data-i18n="prasadText"><strong>Daily Prasadam:</strong> Pulihora, Sweet Pongal & Bellam Panakam</p>
-        <p class="muted-note" data-i18n="annadanamNote">Sponsor Tuesday / Friday Annadanam for visitors & construction workers.</p>
-        <button class="btn-gold full-w" onclick="selectContribution('Annadanam Seva', 'Annadanam & Prasad Sponsorship', 1500)" data-i18n="sponsorAnnadanamBtn">Sponsor Annadanam (₹1,500)</button>
-      </div>
-
-      <div id="paymentBox" class="stone-card highlight-border">
-        <div class="card-top">
-          <h3 data-i18n="upiHeading">PhonePe UPI Payment & UTR</h3>
-          <span class="card-icon">📲</span>
-        </div>
-        <div class="upi-box">
-          <img src="qr-phonepe.png" alt="PhonePe QR Code" class="qr-image" onerror="this.style.display='none'; document.getElementById('qrFallback').style.display='grid';" />
-          <div class="qr-placeholder" id="qrFallback" style="display:none;">
-            <span>PHONEPE QR<br /><small>Add QR Image Later</small></span>
-          </div>
-          <div class="upi-details">
-            <small data-i18n="upiCommitteeLabel">UPI ID (Chinni Krishna Youth Committee)</small>
-            <strong>nookambika.temple@ybl</strong>
-            <button class="btn-mini" onclick="copyText('nookambika.temple@ybl', 'UPI ID copied!')" data-i18n="copyUpiBtn">Copy UPI</button>
-          </div>
-        </div>
-        <button class="btn-terracotta full-w" onclick="openPaymentModal()" data-i18n="submitUtrBtn">Submit PhonePe UTR & Receipt</button>
-      </div>
-
-      <div id="gallery" class="stone-card">
-        <div class="card-top">
-          <h3 data-i18n="galleryHeading">Temple & Construction Gallery</h3>
-          <span class="card-icon">🏛️</span>
-        </div>
-        <div class="photo-slots">
-          <div class="photo-slot"><span>Ammavari Photo<br /><small>(Upload Later)</small></span></div>
-          <div class="photo-slot"><span>Construction Site<br /><small>(Upload Later)</small></span></div>
-        </div>
-        <p class="muted-note" data-i18n="galleryNote">Real photos of Sri Nookambika Ammavaru and stone construction will be added in <code>assets/</code>.</p>
-      </div>
-
-      <div id="location" class="stone-card">
-        <div class="card-top">
-          <h3 data-i18n="locationHeading">Contact & Temple Location</h3>
-          <span class="card-icon">📍</span>
-        </div>
-        <p>Palla Vari Veedhi, Old Gajuwaka Junction, Visakhapatnam - 530026</p>
-        <div class="map-placeholder">
-          <span>🗺️ Google Maps Embed Placeholder<br /><small>(Paste Maps iframe here later)</small></span>
-        </div>
-        <div class="btn-pair">
-          <button class="btn-gold" onclick="copyText('Palla Vari Veedhi, Old Gajuwaka Junction, 530026', 'Address copied!')" data-i18n="copyAddressBtn">Copy Address</button>
-          <a href="tel:+919848000000" class="btn-outline" data-i18n="callCommitteeBtn">Call Committee</a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ==================== CLIENT REVIEW, COMPLETION & SUGGESTIONS MODAL ==================== -->
-  <div class="modal-backdrop" id="clientReviewModal">
-    <div class="modal-card modal-wide">
-      <div class="modal-head">
-        <h3 data-i18n="clientModalTitle">Client Progress Review & Suggestions</h3>
-        <button class="close-btn" onclick="closeModal('clientReviewModal')">✕</button>
-      </div>
-
-      <div class="kpi-grid">
-        <div class="kpi-box">
-          <small data-i18n="overallCompletionLabel">Overall Portal Completion</small>
-          <strong>80% Ready</strong>
-        </div>
-        <div class="kpi-box">
-          <small data-i18n="designStatusLabel">Theme & Layout</small>
-          <strong class="text-green">Done</strong>
-        </div>
-        <div class="kpi-box">
-          <small data-i18n="authStatusLabel">Member Auth & RLS</small>
-          <strong class="text-green">Configured</strong>
-        </div>
-        <div class="kpi-box">
-          <small data-i18n="mediaStatusLabel">Photos & Map Embed</small>
-          <strong>Pending Upload</strong>
-        </div>
-      </div>
-
-      <div class="progress-track">
-        <div class="progress-fill" style="width: 80%;">80% Complete — Ready for Client Feedback</div>
-      </div>
-
-      <div class="key-pages-grid" style="margin-bottom: 16px;">
-        <div class="key-page-card">
-          <h5 data-i18n="doneHeading">Completed Modules</h5>
-          <p>Heritage Sandstone & Terracotta theme, English/Telugu/Hindi switcher, New Construction sponsorships, UTR receipt flow, AI helper, and restricted accounting ledger.</p>
-        </div>
-        <div class="key-page-card">
-          <h5 data-i18n="pendingHeading">Remaining Before Final Handover</h5>
-          <p>Final committee email approval in Supabase, real Ammavaru & site photos, Google Maps iframe embed, and Vercel production link.</p>
-        </div>
-        <div class="key-page-card">
-          <h5 data-i18n="shareLinkHeading">Share With Client</h5>
-          <p>Copy a ready-to-paste review summary (with your current URL) for WhatsApp or email.</p>
-          <button type="button" class="btn-mini" onclick="copyClientShareSummary()" data-i18n="copySummaryBtn">Copy Client Summary</button>
-          <p class="muted-note" id="shareSummaryStatus" style="margin-top:6px;"></p>
-        </div>
-      </div>
-
-      <form onsubmit="submitClientSuggestion(event)">
-        <h4 style="margin-bottom: 8px;" data-i18n="suggestionFormHeading">Submit Client Suggestions / Feedback</h4>
-        <div class="form-row-2">
-          <div>
-            <label data-i18n="reviewerNameLabel">Reviewer / Committee Member Name *</label>
-            <input type="text" id="revName" required placeholder="e.g., Chinni Krishna Youth Member" />
-          </div>
-          <div>
-            <label data-i18n="reviewerContactLabel">Phone or Email (Optional)</label>
-            <input type="text" id="revContact" placeholder="Optional contact" />
-          </div>
-        </div>
-        <label data-i18n="suggestionLabel">Suggestions or Changes Requested *</label>
-        <input type="text" id="revSuggestion" required placeholder="e.g., Add Sankranti seva slot, update UPI QR, change timing..." />
-        <button type="submit" class="btn-terracotta full-w" id="submitSuggestionBtn" data-i18n="sendSuggestionBtn">Save Suggestion</button>
-      </form>
-      <p class="muted-note" id="suggestionStatusMsg"></p>
-    </div>
-  </div>
-
-  <!-- ==================== SIGN IN / CREATE ACCOUNT MODAL ==================== -->
-  <div class="modal-backdrop" id="authModal">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3 data-i18n="authModalTitle">Member Access • Sign In or Create Account</h3>
-        <button class="close-btn" onclick="closeModal('authModal')">✕</button>
-      </div>
-
-      <div class="auth-switch">
-        <button type="button" class="tab-btn active" id="tabSignIn" onclick="switchAuthMode('signin')" data-i18n="signInTab">Sign In</button>
-        <button type="button" class="tab-btn" id="tabSignUp" onclick="switchAuthMode('signup')" data-i18n="signUpTab">Create Account</button>
-      </div>
-
-      <form id="authForm" onsubmit="submitAuthForm(event)">
-        <label data-i18n="emailLabel">Email Address *</label>
-        <input type="email" id="authEmail" required placeholder="member@example.com" />
-
-        <label data-i18n="passwordLabel">Password *</label>
-        <div class="password-field-row">
-          <input type="password" id="authPassword" required minlength="6" placeholder="Minimum 6 characters" />
-          <button type="button" class="btn-toggle-pw" id="togglePasswordBtn" onclick="togglePasswordVisibility()">Show</button>
-        </div>
-
-        <button type="submit" class="btn-terracotta full-w" id="authSubmitBtn" data-i18n="signInTab">Sign In</button>
-      </form>
-      <p class="muted-note" id="authStatusMsg"></p>
-    </div>
-  </div>
-
-  <!-- ==================== PAYMENT & UTR MODAL ==================== -->
-  <div class="modal-backdrop" id="paymentModal">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3 data-i18n="paymentModalTitle">Submit PhonePe Payment & UTR</h3>
-        <button class="close-btn" onclick="closeModal('paymentModal')">✕</button>
-      </div>
-      <form id="paymentForm" onsubmit="submitPaymentToDB(event)">
-        <label>Payer / Family Name *</label>
-        <input type="text" id="payName" required placeholder="Enter full name" />
-
-        <div class="form-row-2">
-          <div>
-            <label>Mobile Number *</label>
-            <input type="tel" id="payPhone" required placeholder="10-digit mobile" />
-          </div>
-          <div>
-            <label>Gotram (Optional)</label>
-            <input type="text" id="payGotram" placeholder="e.g., Bharadwaja" />
-          </div>
-        </div>
-
-        <div class="form-row-2">
-          <div>
-            <label>Fund / Seva Category *</label>
-            <select id="payCategory">
-              <option value="New Temple Construction">New Temple Construction</option>
-              <option value="Special Darshan & Seva">Special Darshan & Seva</option>
-              <option value="Annadanam Seva">Annadanam Seva</option>
-              <option value="General Charity Fund">General Charity Fund</option>
-            </select>
-          </div>
-          <div>
-            <label>Amount Paid (₹) *</label>
-            <input type="number" id="payAmount" required min="1" value="501" />
-          </div>
-        </div>
-
-        <label>Selected Seva / Sponsorship Note</label>
-        <input type="text" id="paySubItem" placeholder="e.g., Sacred Brick Seva / Kumkum Pooja" />
-
-        <label>PhonePe UTR / Transaction ID *</label>
-        <input type="text" id="payUtr" required minlength="8" placeholder="Enter UTR number from PhonePe" />
-
-        <button type="submit" class="btn-terracotta full-w" id="submitPayBtn">Save Payment & Generate Receipt</button>
-      </form>
-
-      <div id="receiptBox" class="receipt-card" style="display:none;">
-        <h4>✅ Payment Recorded</h4>
-        <p><strong>Receipt No:</strong> <span id="recNo"></span></p>
-        <p><strong>Name:</strong> <span id="recName"></span></p>
-        <p><strong>Purpose:</strong> <span id="recPurpose"></span></p>
-        <p><strong>Amount:</strong> ₹<span id="recAmount"></span></p>
-        <p><strong>UTR Ref:</strong> <span id="recUtr"></span></p>
-        <button class="btn-gold full-w" onclick="window.print()">Print / Save Receipt</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== RESTRICTED MEMBER ACCOUNTING & KEY PAGES MODAL ==================== -->
-  <div class="modal-backdrop" id="memberPortalModal">
-    <div class="modal-card modal-wide">
-      <div class="modal-head">
-        <h3 id="memberModalTitle">Restricted Member Workspace</h3>
-        <button class="close-btn" onclick="closeModal('memberPortalModal')">✕</button>
-      </div>
-
-      <!-- Hidden by default until verified approved member -->
-      <div id="restrictedMemberWorkspace" class="hidden-auth">
-        <div class="kpi-grid">
-          <div class="kpi-box">
-            <small>Total Collections</small>
-            <strong id="kpiTotalIncome">₹0</strong>
-          </div>
-          <div class="kpi-box">
-            <small>Verified Funds</small>
-            <strong id="kpiVerifiedIncome" class="text-green">₹0</strong>
-          </div>
-          <div class="kpi-box">
-            <small>Total Expenses</small>
-            <strong id="kpiTotalExpense" class="text-red">₹0</strong>
-          </div>
-          <div class="kpi-box">
-            <small>Net Available Balance</small>
-            <strong id="kpiNetBalance">₹0</strong>
-          </div>
-        </div>
-
-        <div class="fund-split-bar" id="categoryBreakdown"></div>
-
-        <div class="dash-tabs">
-          <button class="tab-btn active" id="tabPaymentsBtn" onclick="switchMemberTab('paymentsTab', this)">Payments & UTR</button>
-          <button class="tab-btn" id="tabExpensesBtn" onclick="switchMemberTab('expensesTab', this)">Construction Expenses</button>
-          <button class="tab-btn" id="tabProgressBtn" onclick="switchMemberTab('settingsTab', this)">Progress & Notice</button>
-          <button class="tab-btn" id="tabKeyPagesBtn" onclick="switchMemberTab('keyPagesTab', this)">Key Member Pages</button>
-          <button class="tab-btn" id="tabSuggestionsBtn" onclick="switchMemberTab('suggestionsTab', this)">Client Suggestions</button>
-        </div>
-
-        <div id="paymentsTab" class="dash-tab-panel">
-          <div class="table-actions">
-            <h4>Recorded Payments Ledger</h4>
-            <button class="btn-mini" onclick="exportPaymentsCSV()">Export CSV</button>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Receipt</th>
-                  <th>Name / Phone</th>
-                  <th>Category</th>
-                  <th>Amount</th>
-                  <th>UTR</th>
-                  <th>Status</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody id="paymentsTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div id="expensesTab" class="dash-tab-panel" style="display:none;">
-          <h4>Log Construction / Temple Expense</h4>
-          <form class="expense-form" onsubmit="addExpenseToDB(event)">
-            <input type="text" id="expTitle" required placeholder="Description (e.g., 50 Bags Cement)" />
-            <select id="expCategory">
-              <option value="Construction Material">Construction Material</option>
-              <option value="Labor & Mason">Labor & Mason</option>
-              <option value="Pooja & Seva">Pooja & Seva</option>
-              <option value="Annadanam">Annadanam</option>
-              <option value="Utilities & Other">Utilities & Other</option>
-            </select>
-            <input type="number" id="expAmount" required placeholder="Amount (₹)" />
-            <input type="text" id="expPaidTo" placeholder="Vendor / Mason" />
-            <button type="submit" class="btn-terracotta">Add Expense</button>
-          </form>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Description</th>
-                  <th>Category</th>
-                  <th>Paid To</th>
-                  <th>Amount</th>
-                </tr>
-              </thead>
-              <tbody id="expensesTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div id="settingsTab" class="dash-tab-panel" style="display:none;">
-          <h4>Update Live Construction Milestone</h4>
-          <form onsubmit="updateConstructionProgress(event)">
-            <label>Stage Title</label>
-            <input type="text" id="setStageName" value="Garbhalayam & Main Mandapam Stone Work" />
-            <div class="form-row-2">
-              <div>
-                <label>Completion (%)</label>
-                <input type="number" id="setPercent" min="0" max="100" value="42" />
-              </div>
-              <div>
-                <label>Target Goal (₹)</label>
-                <input type="number" id="setTarget" value="2500000" />
-              </div>
-            </div>
-            <label>Top Announcement</label>
-            <input type="text" id="setNotice" value="Om Sri Nookambika Ammavari Namaha! New Temple Construction (Nava Nirmana) is underway at Palla Vari Veedhi, Old Gajuwaka." />
-            <button type="submit" class="btn-terracotta">Publish Update</button>
-          </form>
-        </div>
-
-        <div id="keyPagesTab" class="dash-tab-panel" style="display:none;">
-          <h4>Key Member-Only Pages & Records</h4>
-          <div class="key-pages-grid">
-            <div class="key-page-card">
-              <h5>Contractor & Material Bills</h5>
-              <p>Cement, steel, granite & mason invoices for Old Gajuwaka site.</p>
-              <button class="btn-mini" onclick="switchMemberTab('expensesTab', document.getElementById('tabExpensesBtn'))">Open Bills</button>
-            </div>
-            <div class="key-page-card">
-              <h5>UTR Audit & Verification</h5>
-              <p>Cross-check PhonePe reference numbers before marking verified.</p>
-              <button class="btn-mini" onclick="switchMemberTab('paymentsTab', document.getElementById('tabPaymentsBtn'))">Open Audit</button>
-            </div>
-            <div class="key-page-card">
-              <h5>Committee Roster & Approvals</h5>
-              <p>Approve new member accounts inside Supabase <code>committee_members</code>.</p>
-            </div>
-          </div>
-        </div>
-
-        <div id="suggestionsTab" class="dash-tab-panel" style="display:none;">
-          <h4>Client Suggestions & Review Notes</h4>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Reviewer</th>
-                  <th>Contact</th>
-                  <th>Lang</th>
-                  <th>Suggestion</th>
-                </tr>
-              </thead>
-              <tbody id="suggestionsTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- AI Assistant Chatbot -->
-  <button class="ai-fab" onclick="toggleChat()">🪔 Temple AI Help</button>
-  <div class="ai-chat-window" id="aiChatWindow">
-    <div class="ai-chat-header">
-      <div>
-        <strong data-i18n="chatTitle">Ammavari Alayam Assistant</strong>
-        <small>Timings • Construction • Seva • UTR</small>
-      </div>
-      <button onclick="toggleChat()">✕</button>
-    </div>
-    <div class="ai-chat-messages" id="aiChatMessages">
-      <div class="bot-msg" data-i18n="chatWelcome">
-        Namaskaram! 🙏 Ask about darshan timings, new construction sponsorships, PhonePe UTR, or temple location.
-      </div>
-    </div>
-    <div class="ai-quick-chips">
-      <button onclick="askQuickQuestion('Darshan timings?')">Timings</button>
-      <button onclick="askQuickQuestion('New construction donation')">Construction</button>
-      <button onclick="askQuickQuestion('How to pay via PhonePe?')">PhonePe UTR</button>
-      <button onclick="askQuickQuestion('Temple address?')">Address</button>
-    </div>
-    <form class="ai-chat-input" onsubmit="sendChatMessage(event)">
-      <input type="text" id="aiUserInput" placeholder="Ask a question..." required />
-      <button type="submit">Send</button>
-    </form>
-  </div>
-
-  <footer class="site-footer">
-    <div class="container">
-      <p>© 2026 Sri Sri Sri Nookambika Ammavari Alayam • Palla Vari Veedhi, Old Gajuwaka Junction - 530026</p>
-      <p><small>Managed by Chinni Krishna Youth Members</small></p>
-    </div>
-  </footer>
-
-  <script src="app.js"></script>
-</body>
-</html>
+        <p class="muted-note" data-i18n="timingsNote">Special Poojas on Tuesdays, Fridays & Amavasya. Temporary Balalayam active during construction.</
